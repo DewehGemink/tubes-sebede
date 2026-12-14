@@ -1,0 +1,34 @@
+# Rahasia: kunci AES, password DB, secret JWT
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+dist/
+build/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dump dan backup besar (jangan masuk Git; dump kecil contoh simpan di database/sample/)
+*.sql.gz
+*.zip
+backup/output/
+backup/*.sql
+!database/**/*.sql
+database/generator/output/
+
+# Hasil JMeter yang besar
+jmeter/results/*.jtl
+jmeter/report/
+
+# Lain-lain
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
