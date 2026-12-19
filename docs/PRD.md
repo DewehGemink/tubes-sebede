@@ -1,10 +1,12 @@
-# PRD Tugas Besar Sistem Basis Data: Sistem Kepegawaian & Penggajian
+# PRD Tugas Besar Sistem Basis Data: JINKYU 人給, Sistem Kepegawaian & Penggajian
 
-Versi 14 Desember 2026. Versi yang bisa dikomentari: [PRD di Claude](https://claude.ai/artifact/GNU8ZcaP9faQnXqpsRXkKC).
+Versi 19 Desember 2026. Versi yang bisa dikomentari: [PRD di Claude](https://claude.ai/artifact/GNU8ZcaP9faQnXqpsRXkKC).
 
 ## Ringkasan proyek
 
-Kelompok membangun aplikasi web kepegawaian dan penggajian di atas MySQL 8 dengan satu tabel buatan sendiri berisi sekitar 1,2 juta baris. Aplikasi ini menjadi bahan untuk membuktikan empat hal yang diminta panduan: desain yang benar, tahan beban (JMeter), bisa dipulihkan (backup dan PITR), dan aman (RBAC, enkripsi, anti SQL Injection).
+Kelompok membangun aplikasi web kepegawaian dan penggajian di atas MySQL 8 dengan satu tabel buatan sendiri berisi sekitar 1,4 juta baris. Aplikasi ini menjadi bahan untuk membuktikan empat hal yang diminta panduan: desain yang benar, tahan beban (JMeter), bisa dipulihkan (backup dan PITR), dan aman (RBAC, enkripsi, anti SQL Injection).
+
+**Nama aplikasi: JINKYU (人給).** Nama ini gabungan dua kata Jepang, *jinji* (人事, kepegawaian) dan *kyūyo* (給与, gaji), sesuai dua isi utama aplikasi. Dalam deskripsi kasus, JINKYU dipakai bagian SDM **PT Hikari Karya** (*hikari* 光 = cahaya), perusahaan fiktif dengan sekitar 300 ribu pegawai di 9 departemen.
 
 Proyek ini adalah lanjutan Group Assignment #1 (Indexing Project). Database `employees` dari datacharmer/test_db yang dipakai di GA#1 dipertahankan, lalu diperluas dengan tabel baru `payroll` (slip gaji bulanan), `app_users`, dan `audit_log`.
 
@@ -66,13 +68,13 @@ Database terdiri dari 9 tabel: 6 tabel test_db yang dipertahankan dan 3 tabel ba
 | `dept_manager` | test_db | transaksi | 24 | Riwayat manajer divisi |
 | `titles` | test_db | transaksi | 443.308 | Riwayat jabatan |
 | `salaries` | test_db | transaksi | 2.844.047 | Riwayat gaji pokok |
-| `payroll` | baru, generator | transaksi besar | ±1,2 juta | Slip gaji bulanan Maret sampai Agustus 2002 untuk pegawai aktif |
+| `payroll` | baru, generator | transaksi besar | ±1,4 juta | Slip gaji bulanan Maret sampai Agustus 2002 untuk pegawai aktif |
 | `app_users` | baru | pendukung | puluhan | Akun login aplikasi, password bcrypt, role |
 | `audit_log` | baru, diisi trigger | pendukung | bertambah | Siapa, kapan, tabel apa, nilai lama dan baru |
 
 **Isi `payroll` per baris:** `payroll_id` (PK), `emp_no` (FK), `period` (bulan), `dept_no` (FK), `base_salary` (dari `salaries` yang aktif), `allowance`, `overtime_pay`, `deduction`, `net_pay`, `paid_at`, `status`. Nilai tunjangan, lembur, dan potongan dibuat bervariasi menurut jabatan dan departemen supaya distribusinya tidak seragam.
 
-**Catatan periode:** tanggal di test_db berhenti di 2002, jadi periode payroll disesuaikan agar konsisten dengan riwayat gaji. Sekitar 240 ribu pegawai aktif × 5 bulan ≈ 1,2 juta baris.
+**Catatan periode:** tanggal di test_db berhenti di 2002, jadi periode payroll disesuaikan agar konsisten dengan riwayat gaji. Sekitar 240 ribu pegawai aktif × 6 bulan ≈ 1,4 juta baris.
 
 ## Fitur aplikasi
 
@@ -155,7 +157,8 @@ Satu repositori GitHub untuk seluruh proyek. File `.env` dan dump 1 juta baris t
 tubes-sebede/
 ├── README.md            cara instal dan menjalankan
 ├── database/
-│   ├── schema.sql       ALTER/CREATE tabel baru + constraint
+│   ├── schema.sql       CREATE TABLE lengkap 9 tabel + constraint
+│   ├── perluas_ga1.sql  memperluas database GA#1 tanpa mengubah data lama
 │   ├── security.sql     role, GRANT, REVOKE, VIEW, akun aplikasi
 │   ├── triggers.sql     trigger audit_log
 │   └── generator/       skrip Python pembuat payroll dan NIK/no HP
@@ -209,4 +212,5 @@ Fase 1, 2, dan 3 harus berurutan. Fase 4 berjalan bersamaan dengan fase 3. Fase 
 - [ ] Pembagian tugas final
 - [ ] Kriteria lulus stress test (usulan p95 < 2 detik, error < 1%)
 - [ ] Target RPO dan RTO
-- [x] Nama repositori GitHub dan pemiliknya: `DewehGemink/tubes-sebede`
+- [x] Nama repositori GitHub: `DewehGemink/tubes-sebede` (sudah dibuat ulang)
+- [x] Nama aplikasi dan perusahaan fiktif: JINKYU 人給, PT Hikari Karya
