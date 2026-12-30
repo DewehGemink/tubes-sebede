@@ -2,7 +2,7 @@
 
 Repo: https://github.com/DewehGemink/tubes-sebede
 
-Aturan dasarnya: **setiap orang memegang satu jalur dari database sampai tampilan**, bukan satu orang database, satu orang backend, satu orang frontend. Nilai individu diambil dari tanya jawab, jadi semua harus pernah menulis SQL, API, dan menyambungkan halaman web.
+Setiap orang punya bidang utama sesuai kekuatannya, tapi **semua tetap memegang bagian teknis**. Nilai individu diambil dari tanya jawab, jadi ketiganya harus paham semuanya.
 
 Dokumen ini menggantikan bagian "Pembagian tugas" di `docs/PRD.md`. Langkah per orang ada di `docs/panduan/`.
 
@@ -10,16 +10,34 @@ Dokumen ini menggantikan bagian "Pembagian tugas" di `docs/PRD.md`. Langkah per 
 
 | | Diksatya | Ilman | Razan |
 | --- | --- | --- | --- |
-| **Jalur** | Penggajian | Keamanan | Kepegawaian |
-| **Penanggung jawab tahap** | Tahap 1, 2, dan 5 (Backup & Recovery) | Tahap 6 (Keamanan) | Tahap 4 (JMeter) |
-| **Putaran 1: fondasi** | Generator `payroll` ±1,4 juta baris | Akun MySQL `app_backend`, isi `app_users`, isi NIK/no HP terenkripsi | Kerangka backend, sambungan web ke API |
-| **Putaran 2: fitur** | Cari slip gaji, promosi (transaksi), integritas data | Login dan role, akun pengguna, audit log, demo SQL Injection | CRUD pegawai, CRUD departemen, laporan dan beranda |
-| **Putaran 3: pengujian** | Rencana backup, simulasi bencana, PITR, backup terjadwal | ≥10 hak akses diuji dua arah, REVOKE, view, analisis CIA | 4 skenario JMeter, load test, stress test, analisis |
-| **Putaran 4** | Laporan, video, slide, latihan tanya jawab (bertiga) | sama | sama |
-
-Tahap 3 (aplikasi) dikerjakan bertiga lewat putaran 1 dan 2. Setiap orang menulis bagian laporan untuk tahap dan fiturnya sendiri.
+| **Bidang utama** | Database, penggajian | UI/UX web | Backend, kepegawaian |
+| **Putaran 1: fondasi** | `payroll` ±1,4 juta baris, akun MySQL `app_backend`, akun login, NIK/no HP terenkripsi | UI/UX seluruh web: gaya, tata letak, penyederhanaan halaman | Kerangka backend, sambungan web ke API, memecah `Admin.tsx` |
+| **Putaran 2: fitur** | Slip gaji, promosi (transaksi), audit log, integritas data | Login, role, dan akun pengguna | Pegawai, departemen, laporan dan beranda, demo SQL Injection |
+| **Putaran 3: pengujian** | **Tahap 5: Backup & Recovery** | Tahap 6: hak akses MySQL (RBAC), view, `REVOKE` | Tahap 4: stress test JMeter |
+| **Putaran 4: pengumpulan** | Isi laporan bagiannya, latihan tanya jawab | sama, ditambah desain laporan, slide, dan penyuntingan video | sama |
 
 **Putaran berikutnya baru dimulai setelah putaran sebelumnya selesai digabung ke `main`.** Di dalam satu putaran, ketiganya bisa bekerja bersamaan.
+
+### Semua permintaan panduan dosen dan penanggung jawabnya
+
+| Tahap | Yang diminta | Penanggung jawab | Putaran |
+| --- | --- | --- | --- |
+| 1 | Deskripsi kasus, ERD, `schema.sql` | Diksatya | Skema dan ERD sudah jadi, tinggal bukti |
+| 2 | Data 1 juta baris, generator, ukuran tabel, waktu proses | Diksatya | 1 |
+| 3 | Login dengan role berbeda | Ilman | 2 |
+| 3 | CRUD minimal 2 tabel (pegawai, departemen) | Razan | 2 |
+| 3 | Pencarian di tabel besar dengan paginasi (slip gaji) | Diksatya | 2 |
+| 3 | Transaksi yang mengubah lebih dari satu tabel (promosi) | Diksatya | 2 |
+| 3 | Halaman laporan | Razan | 2 |
+| 3 | Diagram arsitektur, README cara menjalankan | Razan | Diagram sudah ada, README di putaran 1 |
+| 4 | JMeter: 4 skenario, load test, stress test, analisis | Razan | 3 |
+| 5 | **Backup & Recovery:** RPO/RTO, jadwal 3-2-1, full backup, simulasi bencana, PITR, backup terjadwal | Diksatya | 3 |
+| 6 | Analisis ancaman CIA | Ilman | 3 |
+| 6 | RBAC 3 role dan ≥10 hak akses, view, uji dua arah, `REVOKE` | Ilman | 3 |
+| 6 | Aplikasi tidak memakai root, enkripsi NIK, hash kata sandi | Diksatya | 1 |
+| 6 | SQL Injection rentan vs aman, validasi input | Razan | 2 |
+| 6 | Audit log | Diksatya | 2 |
+| 7 | Laporan PDF, video ≤10 menit, slide, dump contoh | Bertiga, desain oleh Ilman | 4 |
 
 ## 2. File milik siapa
 
@@ -27,17 +45,20 @@ Konflik Git terjadi kalau dua orang mengubah file yang sama. Jadi setiap orang h
 
 | Folder | Diksatya | Ilman | Razan |
 | --- | --- | --- | --- |
-| `database/` | `generator/payroll.py` | `security.sql`, `triggers.sql`, `generator/isi_akun_dan_nik.py` | `views.sql` (view laporan) |
-| `backend/src/routes/` | `payroll.js`, `promotions.js`, `integrity.js` | `auth.js`, `accounts.js`, `audit.js`, `demo-sql.js` | `employees.js`, `departments.js`, `reports.js`, `dashboard.js` |
-| `backend/src/` lainnya | | `middleware/auth.js`, `crypto.js`, `.env.example` | `server.js`, `db.js`, `errors.js` |
-| `frontend/src/app/` | `Payroll.tsx`, `Promotion.tsx`, `Integrity.tsx` | `Shell.tsx` (ada Login), `Audit.tsx`, `Accounts.tsx`, `SqlDemo.tsx` | `Employees.tsx`, `Reports.tsx`, `Home.tsx`, `api.ts` |
+| `database/` | `generator/payroll.py`, `generator/isi_akun_dan_nik.py`, `security.sql`, `triggers.sql` | `rbac.sql` (role dan hak akses Tahap 6) | `views.sql` (view laporan) |
+| `backend/src/routes/` | `payroll.js`, `promotions.js`, `audit.js`, `integrity.js` | `auth.js`, `accounts.js` | `employees.js`, `departments.js`, `reports.js`, `dashboard.js`, `demo-sql.js` |
+| `backend/` lainnya | `src/crypto.js`, `.env.example` | `src/middleware/auth.js` | `src/server.js`, `src/db.js`, `src/errors.js`, `package.json` |
+| `frontend/`, Putaran 1 | | `index.css`, `ui.tsx`, dan tampilan semua halaman, kecuali `Admin.tsx` | `Admin.tsx` (sampai selesai dipecah), `routes.ts`, `api.ts`, `vite.config.ts` |
+| `frontend/`, Putaran 2 | `Payroll.tsx`, `Promotion.tsx`, `Audit.tsx`, `Integrity.tsx` | `index.css`, `ui.tsx`, `Shell.tsx` (ada Login), `Accounts.tsx` | `Employees.tsx`, `Reports.tsx`, `Home.tsx`, `SqlDemo.tsx` |
 | Folder khusus | `backup/` | | `jmeter/` |
 
-**File bersama.** Kabari grup dulu sebelum mengubah: `schema.sql`, `store.tsx`, `ui.tsx`, `routes.ts`, `package.json`, `README.md`, `docs/PRD.md`.
+Di Putaran 1 halaman dipegang Ilman untuk tampilannya. Di Putaran 2 halaman berpindah ke pemilik fiturnya untuk disambungkan ke data asli.
+
+**File bersama.** Kabari grup dulu sebelum mengubah: `schema.sql`, `store.tsx`, `ui.tsx`, `index.css`, `routes.ts`, `package.json`, `README.md`, `docs/PRD.md`.
 
 Dua hal yang disiapkan Razan di putaran 1 supaya putaran 2 tidak bentrok:
 
-1. Memecah `Admin.tsx`, karena sekarang berisi 4 halaman milik 2 orang, menjadi `Audit.tsx`, `Accounts.tsx`, `SqlDemo.tsx`, dan `Integrity.tsx`.
+1. Memecah `Admin.tsx`, karena sekarang berisi 4 halaman milik 3 orang, menjadi `Audit.tsx`, `Accounts.tsx`, `SqlDemo.tsx`, dan `Integrity.tsx`.
 2. Membuat semua file di `backend/src/routes/` dalam keadaan kosong dan sudah terdaftar di `server.js`. Setelah itu tidak ada yang perlu mengubah `server.js` lagi.
 
 ## 3. Kesepakatan teknis
@@ -46,9 +67,9 @@ Dua hal yang disiapkan Razan di putaran 1 supaya putaran 2 tidak bentrok:
 
 | Pemilik | Alamat |
 | --- | --- |
-| Diksatya | `/api/payroll`, `/api/promotions`, `/api/integrity` |
-| Ilman | `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`, `/api/accounts`, `/api/audit-logs`, `/api/demo-sql/rentan`, `/api/demo-sql/aman` |
-| Razan | `/api/health`, `/api/employees`, `/api/departments`, `/api/reports`, `/api/dashboard` |
+| Diksatya | `/api/payroll`, `/api/promotions`, `/api/audit-logs`, `/api/integrity` |
+| Ilman | `/api/auth/login`, `/api/auth/logout`, `/api/auth/me`, `/api/accounts` |
+| Razan | `/api/health`, `/api/employees`, `/api/departments`, `/api/reports`, `/api/dashboard`, `/api/demo-sql/rentan`, `/api/demo-sql/aman` |
 
 **Bentuk jawaban API**
 
@@ -74,6 +95,7 @@ AES_KEY=            64 karakter hex (32 byte)
 
 **Lainnya**
 
+- **Web dibuat simpel.** Angka tampil di kartu atau tabel. Grafik yang boleh hanya batang mendatar sederhana (`Bars`).
 - Login memakai JWT yang disimpan di cookie `httpOnly`.
 - Razan membuat `middleware/auth.js` versi sementara (semua orang dianggap admin). Ilman wajib menggantinya sebagai tugas pertama Putaran 2.
 - Perubahan ke lebih dari satu tabel memakai `transaksi(userId, ...)` dari `db.js`, supaya audit log tahu siapa pelakunya.
@@ -143,9 +165,9 @@ Lalu buka GitHub → **Compare & pull request** → pilih reviewer → setelah d
 
 | Pull request dari | Putaran 1 | Putaran 2 | Putaran 3 |
 | --- | --- | --- | --- |
-| Diksatya | Ilman | Razan | Ilman |
-| Ilman | Razan | Diksatya | Razan |
-| Razan | Diksatya | Ilman | Diksatya |
+| Diksatya | Razan | Ilman | Razan |
+| Ilman | Diksatya | Razan | Diksatya |
+| Razan | Diksatya | Diksatya | Ilman |
 
 **Sesi tukar materi di akhir setiap putaran.** Pemilik mendemokan bagiannya. Setelah itu **orang lain** yang menjelaskan ulang dan mengulang langkahnya di laptop sendiri. Putaran dianggap selesai kalau kedua teman bisa menjelaskan tanpa melihat catatan.
 
@@ -164,8 +186,8 @@ Lalu buka GitHub → **Compare & pull request** → pilih reviewer → setelah d
 
 ## 6. Tanda setiap putaran selesai
 
-- [ ] **Putaran 1:** `payroll` ≥ 1 juta baris dengan 0 baris yatim. Akun contoh untuk 3 role ada. NIK/no HP terisi dan terenkripsi. `/api/health` menjawab dari MySQL memakai akun `app_backend`. Ketiga laptop bisa menjalankannya.
-- [ ] **Putaran 2:** semua halaman membaca dan menulis ke MySQL, tidak ada lagi data contoh. Setiap role hanya melihat menunya.
+- [ ] **Putaran 1:** `payroll` ≥ 1 juta baris dengan 0 baris yatim. Akun contoh untuk 3 role ada. NIK/no HP terisi dan terenkripsi. `/api/health` menjawab dari MySQL memakai akun `app_backend`. Tampilan baru sudah dipakai di semua halaman. Ketiga laptop bisa menjalankannya.
+- [ ] **Putaran 2:** semua halaman membaca dan menulis ke MySQL, tidak ada lagi data contoh. Setiap role hanya melihat menunya, dan API menolak role yang salah. `middleware/auth.js` bukan versi sementara lagi.
 - [ ] **Putaran 3:** semua bukti Tahap 4, 5, dan 6 tersimpan di `docs/screenshots/`.
 - [ ] **Putaran 4:** laporan, video ≤10 menit, slide, dan setiap anggota lulus latihan tanya jawab.
 

@@ -1,14 +1,21 @@
-# Panduan Razan: Jalur Kepegawaian
+# Panduan Razan: Backend, Kepegawaian, dan SQL Injection
 
 JINKYU 人給 · Repo: https://github.com/DewehGemink/tubes-sebede
 
 Panduan ini berisi langkah lengkap untuk **Putaran 1 (fondasi)**. Aturan umum dan pembagian file ada di `docs/PEMBAGIAN_TUGAS.md`.
 
+| Putaran | Yang kamu kerjakan |
+| --- | --- |
+| **1 (sekarang)** | Kerangka backend, sambungan web, memecah `Admin.tsx` |
+| **2** | Pegawai, departemen, laporan dan beranda, demo SQL Injection |
+| **3** | Tahap 4: stress test JMeter |
+| **4** | Laporan, video, slide, latihan tanya jawab (bertiga) |
+
 **Tugasmu di Putaran 1:**
 
 1. Kerangka backend Express yang tersambung ke MySQL.
 2. Sambungan web ke backend.
-3. Memecah `Admin.tsx`, karena isinya 4 halaman milik 2 orang.
+3. Memecah `Admin.tsx`, karena isinya 4 halaman milik 3 orang.
 
 Kedua temanmu baru bisa mengerjakan fitur setelah bagian ini jadi. Kamu sendiri tidak perlu menunggu mereka.
 
@@ -131,7 +138,7 @@ Kalau muncul peringatan `install-scripts` tentang `bcrypt`, abaikan. Paketnya te
 
 ### B3. Buat `backend/.env`
 
-File ini tidak masuk Git. Ilman yang membuat contohnya (`.env.example`), jadi kamu **jangan** commit file contoh itu.
+File ini tidak masuk Git. Diksatya yang membuat contohnya (`.env.example`), jadi kamu **jangan** commit file contoh itu.
 
 ```text
 PORT=3000
@@ -144,7 +151,7 @@ JWT_SECRET=
 AES_KEY=
 ```
 
-`root` di sini **hanya sementara** sampai akun `app_backend` dari Ilman digabung ke `main`.
+`root` di sini **hanya sementara** sampai akun `app_backend` dari Diksatya digabung ke `main`.
 
 ### B4. Buat file inti
 
@@ -411,7 +418,7 @@ Buka GitHub, klik **Compare & pull request**, pilih **Diksatya** sebagai reviewe
 
 ## Bagian C. Pecah Admin.tsx
 
-Kerjakan setelah pull request Bagian B digabung.
+Kerjakan setelah pull request Bagian B digabung. **Usahakan cepat**, karena Ilman menunggu ini untuk mendesain 4 halaman tersebut. Jangan mengubah tampilannya, cukup dipindahkan.
 
 ```powershell
 git switch main
@@ -527,14 +534,14 @@ Buka pull request, reviewer **Diksatya**.
 
 ## Bagian D. Penutup Putaran 1
 
-Setelah pekerjaan Ilman digabung ke `main`:
+Setelah pekerjaan Diksatya digabung ke `main`:
 
-1. `git pull`, lalu jalankan langkah B2 sampai B4 di `docs/panduan/PANDUAN_ILMAN.md` di laptopmu. Database tidak ikut Git, jadi akunnya harus dibuat sendiri.
+1. `git pull`, lalu jalankan langkah B2 sampai B4 di `docs/panduan/PANDUAN_DIKSATYA.md` di laptopmu. File-nya sudah ada di repo, tapi akunnya tetap harus dibuat di MySQL-mu sendiri.
 2. Di `backend/.env`, ganti `DB_USER=root` menjadi `DB_USER=app_backend` beserta password-nya.
 3. Buka `/api/health` lagi. `akun` harus menjadi `app_backend@localhost`. Screenshot sebagai `tahap3-02-bukan-root.png`.
 4. Lengkapi bagian "Data, backend, dan frontend" di `README.md`. Hanya kamu yang mengubah README di putaran ini.
 
-**Review punya Ilman.** Kamu reviewer untuk pull request Ilman. Jalankan di laptopmu dulu, baru tekan **Approve**.
+**Review punya Diksatya.** Kamu reviewer untuk `payroll`, akun MySQL, dan enkripsi NIK. Jalankan di laptopmu dulu, cocokkan checksum di langkah A5, baru tekan **Approve**.
 
 ---
 
@@ -547,6 +554,7 @@ Setelah pekerjaan Ilman digabung ke `main`:
 | Apa gunanya `commit` dan `rollback` di `transaksi()`? | Kalau satu langkah gagal, semua perubahan dibatalkan, jadi data tidak setengah jadi |
 | Kenapa memakai `execute` dan tanda tanya? | Nilai dikirim terpisah dari perintah SQL, jadi tidak bisa mengubah isi perintahnya |
 | Kenapa `@app_user_id` dikosongkan lagi? | Koneksinya dipakai ulang. Kalau tidak dibersihkan, perubahan orang lain bisa tercatat atas nama yang salah |
+| Bagaimana SQL Injection bisa terjadi? | Input disambung ke teks SQL, jadi MySQL membacanya sebagai perintah. Dengan prepared statement, input selalu dianggap data |
 | Kenapa detail error tidak dikirim ke pengguna? | Pesan MySQL bisa membocorkan nama tabel dan kolom |
 
 ---
@@ -559,8 +567,11 @@ Mulai setelah ketiga bagian Putaran 1 digabung ke `main`. Kode langkah demi lang
 
 1. CRUD Pegawai: daftar dengan pencarian dan halaman, profil, tambah, ubah, hapus. Pegawai baru mengisi `employees`, `dept_emp`, `titles`, dan `salaries` dalam satu `transaksi()`.
 2. CRUD Departemen. Departemen yang masih punya pegawai atau slip gaji tidak boleh dihapus.
-3. Laporan gaji per departemen dan per bulan, dengan view di `views.sql`. Kabari Ilman, karena view baru perlu `GRANT` untuk `app_backend`.
+3. Laporan gaji per departemen dan per bulan, dengan view di `views.sql`. Kabari Diksatya, karena view baru perlu `GRANT` di `security.sql`.
 4. Beranda.
+5. Demo SQL Injection: serangan yang sama berhasil di `/api/demo-sql/rentan` (teks disambung langsung) dan gagal di `/api/demo-sql/aman` (prepared statement). Simpan kode sebelum dan sesudahnya untuk laporan. Validasi input di backend berlaku untuk semua fitur.
+
+Tampilannya sudah dibuat Ilman, jadi kamu fokus ke API dan menyambungkan datanya.
 
 **Putaran 3: Tahap 4 (JMeter)**
 
