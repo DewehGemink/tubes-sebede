@@ -5,9 +5,6 @@ import Home from "./Home";
 const employees = (screen: keyof typeof import("./Employees")) => async () => ({
   Component: (await import("./Employees"))[screen],
 });
-const admin = (screen: keyof typeof import("./Admin")) => async () => ({
-  Component: (await import("./Admin"))[screen],
-});
 
 export const router = createBrowserRouter([
   { path: "/login", Component: Login },
@@ -24,10 +21,10 @@ export const router = createBrowserRouter([
       { path: "slip-gaji", lazy: async () => ({ Component: (await import("./Payroll")).default }) },
       { path: "promosi", lazy: async () => ({ Component: (await import("./Promotion")).default }) },
       { path: "laporan", lazy: async () => ({ Component: (await import("./Reports")).default }) },
-      { path: "audit-log", lazy: admin("default") },
-      { path: "akun-pengguna", lazy: admin("Accounts") },
-      { path: "demo-sql", lazy: admin("Security") },
-      { path: "integritas-data", lazy: admin("Integrity") },
+      { path: "audit-log", lazy: async () => ({ Component: (await import("./Audit")).default }) },
+      { path: "akun-pengguna", lazy: async () => ({ Component: (await import("./Accounts")).default }) },
+      { path: "demo-sql", lazy: async () => ({ Component: (await import("./SqlDemo")).default }) },
+      { path: "integritas-data", lazy: async () => ({ Component: (await import("./Integrity")).default }) },
       { path: "*", Component: SystemPage },
     ],
   },
